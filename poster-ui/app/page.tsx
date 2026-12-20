@@ -8,7 +8,7 @@ declare global {
   }
 }
 
-const POSTER_ADDRESS = "0x2F86D65ddF300f97A457CC1da19619b3763Eb0ad";
+const POSTER_ADDRESS = "0xC4563A9212B8525C338F4808dc04b6CC166fBC6e";
 const TOKEN_ADDRESS = "0x69d442BEC5806256bD21d2acf7FEa7b343081fe2";
 const READ_RPC = "https://sepolia.gateway.tenderly.co";
 

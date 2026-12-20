@@ -2,16 +2,43 @@
 pragma solidity >=0.8.17 <0.9.0;
 
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import "@openzeppelin/contracts/utils/Context.sol";
 
-contract Poster {
+contract Poster is Context {
     event NewPost(address indexed user, string content, string indexed tag);
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
 
     address public tokenAddress;
     uint256 public threshold;
+    address public owner;
 
     constructor(address _tokenAddress, uint256 _threshold) {
         tokenAddress = _tokenAddress;
         threshold = _threshold;
+
+        owner = _msgSender();
+        emit OwnershipTransferred(address(0), owner);
+    }
+
+    modifier onlyOwner() {
+        require(owner == _msgSender(), "Ownable: caller is not the owner");
+        _;
+    }
+
+    function transferOwnership(address _newOwner) public virtual onlyOwner {
+        require(_newOwner != address(0), "Ownable: new owner is the zero address");
+        address oldOwner = owner;
+        owner = _newOwner;
+        emit OwnershipTransferred(oldOwner, _newOwner);
+    }
+
+    function setTokenAddress(address _newTokenAddress) public onlyOwner {
+        require(_newTokenAddress != address(0), "Token address is zero");
+        tokenAddress = _newTokenAddress;
+    }
+
+    function setThreshold(uint256 _newThreshold) public onlyOwner {
+        threshold = _newThreshold;
     }
 
     function post(string memory content, string memory tag) public {
